@@ -43,7 +43,7 @@ from chat_agent      import ask_agent
 
 # ── Page config (MUST be first Streamlit call) ────────────────────────────────
 st.set_page_config(
-    page_title            = "biswa BI",
+    page_title            = "QuerryAI",
     page_icon             = "■",
     layout                = "wide",
     initial_sidebar_state = "expanded",
@@ -112,12 +112,12 @@ components.html("""
             "transform:translateY(-50%)",
             "z-index:2147483646",
             "width:22px", "height:60px",
-            "background:linear-gradient(180deg,#8B5CF6,#6366F1)",
+            "background:linear-gradient(180deg,#F5C71A,#D4A313)",
             "border-radius:0 10px 10px 0",
             "cursor:pointer",
-            "box-shadow:3px 0 14px rgba(99,102,241,0.45)",
+            "box-shadow:3px 0 14px rgba(245,199,26,0.35)",
             "display:flex", "align-items:center", "justify-content:center",
-            "color:white", "font-size:14px",
+            "color:black", "font-size:14px",
             "user-select:none",
             "opacity:0.85",
             "transition:width 0.2s ease,opacity 0.2s ease"
@@ -157,21 +157,21 @@ components.html("""
             "z-index:2147483647",
             "width:56px", "height:56px",
             "border-radius:50%",
-            "background:linear-gradient(135deg,#8B5CF6,#6366F1)",
-            "color:white", "font-size:26px",
+            "background:linear-gradient(135deg,#F5C71A,#D4A313)",
+            "color:black", "font-size:26px",
             "display:flex", "align-items:center", "justify-content:center",
             "cursor:pointer",
-            "box-shadow:0 6px 20px rgba(99,102,241,0.55)",
+            "box-shadow:0 6px 20px rgba(245,199,26,0.35)",
             "transition:transform 0.2s ease,box-shadow 0.2s ease",
             "user-select:none"
         ].join(";");
         fab.onmouseover = function () {
             fab.style.transform = "scale(1.1)";
-            fab.style.boxShadow = "0 10px 30px rgba(99,102,241,0.75)";
+            fab.style.boxShadow = "0 10px 30px rgba(245,199,26,0.55)";
         };
         fab.onmouseout = function () {
             fab.style.transform = "";
-            fab.style.boxShadow = "0 6px 20px rgba(99,102,241,0.55)";
+            fab.style.boxShadow = "0 6px 20px rgba(245,199,26,0.35)";
         };
         fab.onclick = function () {
             /* Click the native st.popover trigger button */
@@ -235,7 +235,7 @@ with st.sidebar:
     st.markdown(
         '<div class="sb-brand">'
         '<div class="sb-brand-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div>'
-        '<div><div class="sb-brand-name">biswa BI</div>'
+        '<div><div class="sb-brand-name">QuerryAI</div>'
         '<div class="sb-brand-sub">Modern Analytics</div></div>'
         '</div>',
         unsafe_allow_html=True,
@@ -382,7 +382,6 @@ nav_c1, nav_c2, nav_c3 = st.columns([3, 5, 1])
 with nav_c1:
     st.markdown(
         '<div class="nav-left">'
-        '<div class="nav-logo">biswa BI</div>'
         '<div class="nav-title">Enterprise Dashboard</div>'
         '</div>',
         unsafe_allow_html=True,
@@ -921,16 +920,16 @@ generate_dashboard()  detect_anomalies()
 ### Design system
 | Token | Dark | Light |
 |---|---|---|
-| Background | `#050505` | `#F4F4F8` |
-| Card | rgba(15,15,15,0.6) | rgba(255,255,255,0.95) |
-| Primary | `#8B5CF6` | `#7C3AED` |
+| Background | `#060709` | `#F6F7FA` |
+| Card | `rgba(13,14,18,0.6)` | `rgba(255,255,255,0.96)` |
+| Primary | `#F5C71A` | `#D4A313` |
 | Success | `#10B981` | `#059669` |
 | Warning | `#F59E0B` | `#D97706` |
-| Font | Plus Jakarta Sans | Plus Jakarta Sans |
+| Font | Outfit / Plus Jakarta | Outfit / Plus Jakarta |
 
 ### BI Colour Palette
-`#6366F1` · `#22C55E` · `#F59E0B`
-`#EF4444` · `#06B6D4` · `#A855F7`
+`#F5C71A` · `#F39C12` · `#E67E22`
+`#10B981` · `#06B6D4` · `#3A86FF`
 
 ### Chart types
 Bar · Line · Pie/Donut · Area · Scatter · Histogram
@@ -1058,7 +1057,7 @@ with st.popover("💬", use_container_width=False):
                 f'border:1px solid {_AI_BDR};border-radius:18px 18px 18px 4px;padding:16px 20px">'
                 f'<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">'
                 f'<span style="font-size:18px">🤖</span>'
-                f'<span style="font-size:12px;font-weight:700;color:#8B5CF6">AI Analyst</span>'
+                f'<span style="font-size:12px;font-weight:700;color:var(--primary)">AI Analyst</span>'
                 f'{_badge_html}</div>'
                 f'<div style="font-size:13px;color:{_TXT};line-height:1.7">{_msg["content"]}</div>'
                 f'</div></div>',

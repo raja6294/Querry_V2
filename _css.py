@@ -1,13 +1,13 @@
 from themes import THEME_VARS
 
 BASE_CSS = '''
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ── Global base ─────────────────────────────────────────── */
@@ -24,6 +24,13 @@ html, body, .stApp,
   -webkit-font-smoothing: antialiased;
 }
 
+/* Force headings to use Outfit font */
+h1, h2, h3, h4, h5, h6,
+.page-title, .sb-brand-name, .nav-logo, .empty-title, .insight-title, .anomaly-title {
+  font-family: 'Outfit', system-ui, sans-serif !important;
+  font-weight: 700 !important;
+}
+
 /* Force all generic text spans/divs to use theme color */
 .stApp p, .stApp span, .stApp div, .stApp label,
 .stApp li, .stApp td, .stApp th,
@@ -35,7 +42,7 @@ html, body, .stApp,
 #MainMenu, footer, header { visibility: hidden; }
 .stDeployButton { display: none; }
 section[data-testid='stSidebar'] > div:first-child { padding-top: 0 !important; }
-.block-container { padding: 2.5rem 2.5rem 4rem !important; max-width: 100% !important; }
+.block-container { padding: 2rem 2.5rem 4rem !important; max-width: 100% !important; }
 
 /* ── Sidebar ─────────────────────────────────────────────── */
 section[data-testid='stSidebar'] {
@@ -47,7 +54,7 @@ section[data-testid='stSidebar'] {
 section[data-testid='stSidebar'] * { color: var(--text) !important; }
 section[data-testid='stSidebar'] .stButton > button {
   width: 100% !important; text-align: left !important; justify-content: flex-start !important;
-  padding: 10px 16px !important; background: transparent !important; border-color: transparent !important;
+  padding: 10px 16px !important; background: transparent !important; border: 1px solid transparent !important;
   border-radius: var(--radius-sm) !important; transition: var(--transition) !important;
   color: var(--text-muted) !important; font-size: 13.5px !important; font-weight: 500 !important;
   height: auto !important; min-height: 0 !important;
@@ -66,7 +73,10 @@ section[data-testid='stSidebar'] .stButton > button span[data-testid="stIconMate
 }
 section[data-testid='stSidebar'] .stButton > button:hover {
   background: var(--bg-card2) !important; border-color: var(--border) !important; color: var(--text) !important;
-  transform: translateX(6px) !important;
+  transform: translateX(4px) !important;
+}
+section[data-testid='stSidebar'] .stButton > button:active {
+  transform: translateX(2px) !important;
 }
 section[data-testid='stSidebar'] .stButton > button:hover span[data-testid="stIconMaterial"] {
   opacity: 1 !important; color: var(--primary) !important;
@@ -80,13 +90,14 @@ section[data-testid='stSidebar'] .stButton > button:hover span[data-testid="stIc
 }
 .sb-brand-icon {
   width: 44px; height: 44px; border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary), var(--purple));
-  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #000;
   display: flex; align-items: center; justify-content: center;
-  font-size: 20px; flex-shrink: 0; box-shadow: 0 8px 16px var(--primary-glow);
+  font-size: 20px; flex-shrink: 0; 
+  box-shadow: 0 8px 24px var(--primary-glow);
 }
-.sb-brand-name { font-size: 18px; font-weight: 800; letter-spacing: -0.4px; color: var(--text) !important; }
-.sb-brand-sub { font-size: 12px; color: var(--text-muted) !important; font-weight: 500; }
+.sb-brand-name { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; color: var(--text) !important; }
+.sb-brand-sub { font-size: 11px; color: var(--text-muted) !important; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
 
 .sb-section-label { 
   display: flex !important; align-items: center !important; gap: 12px !important;
@@ -105,10 +116,11 @@ section[data-testid='stSidebar'] .stButton > button:hover span[data-testid="stIc
   border-radius: var(--radius-lg) !important;
   padding: 24px 28px !important; margin-bottom: 32px !important; box-shadow: var(--shadow-sm) !important;
   position: relative; overflow: hidden;
+  animation: fadeInSlide 0.5s ease-out;
 }
 .query-bar-wrapper::before {
   content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--primary), transparent); opacity: 0.3;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent); opacity: 0.4;
 }
 .query-bar-label { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: var(--primary) !important; text-transform: uppercase; margin-bottom: 12px; display: block; }
 .query-bar-wrapper [data-testid="column"] { display: flex !important; flex-direction: column !important; justify-content: center !important; }
@@ -163,6 +175,7 @@ section[data-testid='stSidebar'] .stButton > button:hover span[data-testid="stIc
   align-items: center !important;
   justify-content: center !important;
   transition: var(--transition) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
 }
 .stButton > button *, .stButton > button p {
   color: var(--text) !important;
@@ -170,9 +183,14 @@ section[data-testid='stSidebar'] .stButton > button:hover span[data-testid="stIc
 }
 .stButton > button:hover {
   border-color: var(--primary) !important;
-  background: var(--primary-07) !important;
+  background: var(--primary-08) !important;
   color: var(--primary) !important;
-  transform: translateY(-2px) !important;
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 4px 16px var(--primary-glow) !important;
+}
+.stButton > button:active {
+  transform: translateY(0) scale(0.98) !important;
+  box-shadow: 0 2px 4px var(--primary-glow) !important;
 }
 .stButton > button:hover * { color: var(--primary) !important; }
 
@@ -181,21 +199,26 @@ section[data-testid='stSidebar'] .stButton > button:hover span[data-testid="stIc
 .stButton > button[data-testid="baseButton-primary"] {
   background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
   border: none !important;
-  color: #ffffff !important;
-  font-weight: 600 !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
   box-shadow: 0 8px 24px var(--primary-glow) !important;
 }
 .stButton > button[kind='primary'] *,
 .stButton > button[data-testid="baseButton-primary"] * {
-  color: #ffffff !important;
+  color: #000000 !important;
 }
 .stButton > button[kind='primary']:hover,
 .stButton > button[data-testid="baseButton-primary"]:hover {
   box-shadow: 0 12px 32px var(--primary-glow) !important;
-  color: #ffffff !important;
+  color: #000000 !important;
   background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+  transform: translateY(-3px) scale(1.03) !important;
 }
-.stButton > button[kind='primary']:hover * { color: #ffffff !important; }
+.stButton > button[kind='primary']:active,
+.stButton > button[data-testid="baseButton-primary"]:active {
+  transform: translateY(-1px) scale(0.98) !important;
+}
+.stButton > button[kind='primary']:hover * { color: #000000 !important; }
 
 /* ── Radio buttons ───────────────────────────────────────── */
 [data-testid="stRadio"] > div {
@@ -218,7 +241,8 @@ section[data-testid='stSidebar'] .stButton > button:hover span[data-testid="stIc
 [data-testid="stRadio"] label[data-checked="true"],
 [data-testid="stRadio"] label[aria-checked="true"] {
   background: var(--primary) !important;
-  color: #ffffff !important;
+  color: #000000 !important;
+  font-weight: 600 !important;
 }
 [data-testid="stRadio"] label span { color: inherit !important; }
 [data-testid="stRadio"] [data-baseweb="radio"] { display: none !important; }
@@ -258,6 +282,10 @@ section[data-testid='stSidebar'] .stButton > button:hover span[data-testid="stIc
   background: var(--bg-card) !important;
   border: 1px solid var(--border) !important;
   border-radius: var(--radius-md) !important;
+  transition: var(--transition) !important;
+}
+[data-testid="stExpander"]:hover {
+  border-color: var(--primary-20) !important;
 }
 [data-testid="stExpander"] summary,
 [data-testid="stExpander"] summary p,
@@ -272,7 +300,7 @@ section[data-testid='stSidebar'] .stButton > button:hover span[data-testid="stIc
 [data-testid="stDataFrame"] th { background: var(--bg-card2) !important; color: var(--text) !important; }
 [data-testid="stDataFrame"] td { color: var(--text) !important; }
 
-/* ── Metrics ─────────────────────────────────────────────── */
+/* ── Metrics & Cards ──────────────────────────────────────── */
 .chart-card, div[data-testid='metric-container'], .followup-card, .sql-card {
   background: var(--bg-card) !important;
   backdrop-filter: var(--glass-blur) !important;
@@ -281,10 +309,11 @@ section[data-testid='stSidebar'] .stButton > button:hover span[data-testid="stIc
   border-radius: var(--radius-md) !important;
   box-shadow: var(--shadow-sm) !important;
   transition: var(--transition) !important;
+  animation: fadeInSlide 0.5s ease-out;
 }
 .chart-card:hover, div[data-testid='metric-container']:hover {
-  box-shadow: var(--shadow-md) !important;
-  border-color: var(--primary-20) !important;
+  box-shadow: 0 12px 30px -10px rgba(245, 199, 26, 0.15), var(--shadow-md) !important;
+  border-color: rgba(245, 199, 26, 0.25) !important;
   transform: translateY(-4px) !important;
 }
 .chart-card { padding: 24px 24px 12px; margin-bottom: 24px; }
@@ -294,7 +323,7 @@ section[data-testid='stSidebar'] .stButton > button:hover span[data-testid="stIc
 
 div[data-testid='metric-container'] { padding: 24px !important; position: relative; overflow: hidden; }
 div[data-testid='metric-container'] [data-testid='stMetricLabel'] { font-size: 11px !important; font-weight: 700 !important; letter-spacing: 1.2px !important; text-transform: uppercase !important; color: var(--text-muted) !important; }
-div[data-testid='metric-container'] [data-testid='stMetricValue'] { font-size: 36px !important; font-weight: 800 !important; color: var(--text) !important; letter-spacing: -1.5px !important; margin-top: 4px !important; }
+div[data-testid='metric-container'] [data-testid='stMetricValue'] { font-size: 36px !important; font-weight: 800 !important; color: var(--text) !important; letter-spacing: -1.5px !important; margin-top: 4px !important; font-family: 'Outfit', sans-serif; }
 
 /* ── Page headings ───────────────────────────────────────── */
 .page-title { font-size: 32px; font-weight: 800; color: var(--text) !important; letter-spacing: -1px; }
@@ -305,7 +334,7 @@ div[data-testid='metric-container'] [data-testid='stMetricValue'] { font-size: 3
   background: linear-gradient(145deg, var(--primary-07), var(--primary-01));
   border: 1px solid var(--primary-20); border-left: 4px solid var(--primary);
   border-radius: var(--radius-md); padding: 28px 32px; margin: 24px 0;
-  box-shadow: 0 10px 30px -5px var(--primary-08);
+  box-shadow: 0 10px 30px -5px rgba(245, 199, 26, 0.08);
 }
 .anomaly-card {
   background: linear-gradient(145deg, var(--warning-07), var(--warning-01));
@@ -335,11 +364,11 @@ div[data-testid='metric-container'] [data-testid='stMetricValue'] { font-size: 3
   content: '';
   position: absolute; top: 0; left: 0; right: 0; height: 1px;
   background: linear-gradient(90deg, transparent, var(--primary), transparent);
-  opacity: 0.2;
+  opacity: 0.3;
 }
 .glass-card:hover {
   box-shadow: var(--shadow-md) !important;
-  border-color: var(--primary-20) !important;
+  border-color: rgba(245, 199, 26, 0.2) !important;
 }
 
 /* ── Sticky nav bar ──────────────────────────────────────── */
@@ -349,8 +378,8 @@ div[data-testid='metric-container'] [data-testid='stMetricValue'] { font-size: 3
   backdrop-filter: var(--glass-blur) !important;
   -webkit-backdrop-filter: var(--glass-blur) !important;
   border-bottom: 1px solid var(--border) !important;
-  padding: 10px 0 14px !important;
-  margin: -2.5rem -2.5rem 1.5rem !important;
+  padding: 12px 0 14px !important;
+  margin: -2rem -2.5rem 1.5rem !important;
   padding-left: 2.5rem !important;
   padding-right: 2.5rem !important;
 }
@@ -362,17 +391,17 @@ div[data-testid='metric-container'] [data-testid='stMetricValue'] { font-size: 3
 .upload-cta-wrap { margin: 0 0 16px 0; }
 .upload-cta-wrap .stButton > button {
   background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
-  border: none !important; color: #fff !important;
+  border: none !important; color: #000 !important;
   font-size: 13px !important; font-weight: 700 !important;
   height: 44px !important; min-height: 44px !important;
   border-radius: var(--radius-md) !important;
   box-shadow: 0 4px 16px var(--primary-glow) !important;
   animation: pulse-border 2.5s ease-in-out infinite;
 }
-.upload-cta-wrap .stButton > button * { color: #fff !important; }
+.upload-cta-wrap .stButton > button * { color: #000 !important; }
 @keyframes pulse-border {
   0%, 100% { box-shadow: 0 4px 16px var(--primary-glow); }
-  50% { box-shadow: 0 4px 28px var(--primary-glow), 0 0 0 3px var(--primary-10); }
+  50% { box-shadow: 0 4px 28px var(--primary-glow), 0 0 0 3px rgba(245, 199, 26, 0.15); }
 }
 
 /* ── Dataset badge ───────────────────────────────────────── */
@@ -424,6 +453,18 @@ hr { border-color: var(--border) !important; margin: 32px 0 !important; opacity:
 /* ── Warning / info text ─────────────────────────────────── */
 [data-testid="stAlert"] { background: var(--bg-card) !important; border-color: var(--border) !important; }
 [data-testid="stAlert"] * { color: var(--text) !important; }
+
+/* ── Keyframe Animations ────────────────────────────────── */
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
 /* ── Responsive ──────────────────────────────────────────── */
 @media screen and (max-width: 768px) {
